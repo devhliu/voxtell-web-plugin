@@ -11,15 +11,15 @@ FRONTEND_PORT=${FRONTEND_PORT:-5173}
 # 1. Start Backend
 echo "Starting Backend on port ${BACKEND_PORT}..."
 cd /app/backend
-python3 server.py &
+python server.py &
 BACKEND_PID=$!
 
-# 3. Start Frontend
+# 2. Start Frontend
 echo "Starting Frontend on port ${FRONTEND_PORT}..."
 # Serve the built frontend using Python's built-in HTTP server for production.
 # This is simple, lightweight, and doesn't require node_modules.
 # The --directory flag specifies the root directory to serve.
-python3 -m http.server ${FRONTEND_PORT} --bind 0.0.0.0 --directory /app/frontend/dist &
+python -m http.server ${FRONTEND_PORT} --bind 0.0.0.0 --directory /app/frontend/dist &
 FRONTEND_PID=$!
 
 # Wait for processes
