@@ -1,0 +1,19 @@
+services:
+  voxtell:
+    build: .
+    image: voxtell-web-plugin
+    container_name: voxtell-instance
+    ports:
+      - "${BACKEND_PORT:-9000}:9000"
+      - "${FRONTEND_PORT:-5173}:5173"
+    volumes:
+      - ./models:/app/models
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              # Specify device IDs (e.g., ["0", "1"])
+              # Pass as a comma-separated string in GPU_IDS env var, default to "0"
+              device_ids: ["${GPU_IDS:-0}"]
+              capabilities: [gpu]

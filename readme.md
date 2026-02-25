@@ -60,7 +60,7 @@ This implementation includes **critical optimizations** to run VoxTell on consum
 
 ### 🔹 Production-Ready Architecture
 
-- **FastAPI backend**: Async inference server with CORS support
+- **FastAPI backend**: Async inference server on port 9000
 - **React + TypeScript frontend**: Modern, responsive UI built with Vite
 - **Multi-format support**: Direct `.nii`, `.nii.gz`, and DICOM upload/processing
 
@@ -122,6 +122,37 @@ Navigate to the frontend directory and install dependencies:
 cd frontend
 npm install
 ```
+
+---
+
+## Docker Support
+
+This project includes a Docker configuration for easy deployment with GPU support.
+
+### Prerequisites
+
+- **NVIDIA Container Toolkit**: Required to expose the GPU to Docker.
+  [Installation Guide](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html)
+
+### Running with Docker
+
+You can use the provided script to build and run the container with specific GPU selection:
+
+```bash
+chmod +x run-gpu.sh
+./run-gpu.sh 0,1  # Selects GPU 0 and 1
+```
+
+Alternatively, use **Docker Compose** (recommended):
+
+```bash
+GPU_IDS=0,1 docker compose up
+```
+
+The Docker configuration ensures that:
+- The **NVIDIA GPU** devices are correctly exposed to the container via the `--gpus '"device=0,1"'` syntax.
+- Model files are baked into the image during build (moved from `start.sh` to `Dockerfile`).
+- Ports `9000` (Backend) and `5173` (Frontend) are mapped to the host.
 
 ---
 

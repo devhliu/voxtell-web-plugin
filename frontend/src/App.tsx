@@ -77,7 +77,7 @@ function App() {
 
     // Clean up previous DICOM session
     if (sessionId) {
-      fetch(`http://localhost:8000/session/${sessionId}`, { method: 'DELETE' }).catch(() => {});
+      fetch(`http://localhost:9000/session/${sessionId}`, { method: 'DELETE' }).catch(() => {});
       setSessionId(null);
     }
 
@@ -91,7 +91,7 @@ function App() {
         const formData = new FormData();
         formData.append('file', file);
 
-        const response = await fetch('http://localhost:8000/convert', {
+        const response = await fetch('http://localhost:9000/convert', {
           method: 'POST',
           body: formData,
         });
@@ -129,7 +129,7 @@ function App() {
       formData.append('image', imageFile);
       formData.append('prompt', prompt);
 
-      const response = await fetch('http://localhost:8000/predict', {
+      const response = await fetch('http://localhost:9000/predict', {
         method: 'POST',
         body: formData,
       });
@@ -250,7 +250,7 @@ function App() {
         formData.append('segmentation_files', seg.file);
       }
 
-      const response = await fetch('http://localhost:8000/export-rtstruct', {
+      const response = await fetch('http://localhost:9000/export-rtstruct', {
         method: 'POST',
         body: formData,
       });

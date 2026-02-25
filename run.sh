@@ -88,7 +88,7 @@ echo -e "${CYAN}Starting frontend...${RESET}"
 FRONTEND_PID=$!
 
 echo ""
-echo -e "  Backend:  ${GREEN}http://localhost:8000${RESET}"
+echo -e "  Backend:  ${GREEN}http://localhost:9000${RESET}"
 echo -e "  Frontend: ${GREEN}http://localhost:5173${RESET}  ${BOLD}← open this${RESET}"
 echo ""
 echo -e "  Press ${BOLD}Ctrl+C${RESET} to stop both servers."

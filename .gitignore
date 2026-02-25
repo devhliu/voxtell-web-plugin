@@ -164,6 +164,7 @@ Thumbs.db
 
 # Model files
 models/
+download_model_local.py
 
 # Dependencies
 node_modules/
